@@ -1,0 +1,106 @@
+# ================================================
+# APPLICATION.YML - BASE CONFIGURATION (SAFE FOR GIT)
+# ================================================
+# ?? This file contains NO SECRETS and is safe to commit to Git
+# ?? Actual secrets are provided via profiles or environment variables
+
+spring:
+  # ?? PROFILE CONFIGURATION
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}  # Default to local development
+  
+  # ?? IMPORT EXTERNAL CONFIGURATION
+  config:
+    import: 
+      - "optional:file:.env.properties"
+      - "optional:classpath:.env.properties"
+      
+  # ?? DATABASE CONFIGURATION - Using environment variables
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/agileforge_db}
+    username: ${DB_USERNAME:agileforge_user}
+    password: ${DB_PASSWORD:CHANGE_ME}  # ?? Placeholder - never use real password
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+    hikari:
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:20000}
+      maximum-pool-size: ${DB_MAX_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:5}
+
+  # ?? JPA CONFIGURATION
+  jpa:
+    hibernate:
+      ddl-auto: ${DB_DDL_AUTO:update}
+    show-sql: ${DB_SHOW_SQL:false}  # ?? Default to false for production safety
+    properties:
+      hibernate:
+        format_sql: ${DB_FORMAT_SQL:true}
+        jdbc:
+          time_zone: UTC
+
+  # ?? EMAIL CONFIGURATION - Using environment variables
+  mail:
+    enabled: ${EMAIL_ENABLED:true}
+    host: ${EMAIL_HOST:smtp.gmail.com}
+    port: ${EMAIL_PORT:587}
+    username: ${EMAIL_USERNAME:CHANGE_ME}  # ?? Placeholder
+    password: ${EMAIL_PASSWORD:CHANGE_ME}  # ?? Placeholder
+    properties:
+      mail:
+        debug: ${EMAIL_DEBUG:false}  # ?? Default to false for production
+        smtp:
+          auth: ${EMAIL_AUTH:true}
+          starttls:
+            enable: ${EMAIL_STARTTLS_ENABLE:true}
+            required: ${EMAIL_STARTTLS_REQUIRED:true}
+          connection-timeout: ${EMAIL_CONNECTION_TIMEOUT:10000}
+          timeout: ${EMAIL_TIMEOUT:10000}
+          write-timeout: ${EMAIL_WRITE_TIMEOUT:10000}
+
+# ?? SERVER CONFIGURATION
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# ?? JWT CONFIGURATION - Using environment variables
+jwt:
+  secret: ${JWT_SECRET:CHANGE_ME_TO_SECURE_KEY}  # ?? Placeholder
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:1800}
+  refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:2592000}
+  issuer: ${JWT_ISSUER:agileforge}
+
+# ?? GOOGLE OAUTH CONFIGURATION - Using environment variables
+google:
+  oauth:
+    client-id: ${GOOGLE_OAUTH_CLIENT_ID:CHANGE_ME}  # ?? Placeholder
+    client-secret: ${GOOGLE_OAUTH_CLIENT_SECRET:CHANGE_ME}  # ?? Placeholder
+
+# ?? APPLICATION SETTINGS
+app:
+  email:
+    from: ${EMAIL_FROM:noreply@agileforge.com}  # ?? Generic default
+    from-name: ${EMAIL_FROM_NAME:AgileForge}
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:5173}
+  backend:
+    url: ${BACKEND_URL:http://localhost:8080}
+  name: ${APP_NAME:Agileforge}
+  version: ${APP_VERSION:1.0.0}
+  description: ${APP_DESCRIPTION:Project Management Tool Backend API}
+
+# ?? DEBUG CONFIGURATION
+debug:
+  endpoints:
+    enabled: ${DEBUG_ENDPOINTS_ENABLED:false}  # ?? Default to false for production safety
+
+# ?? LOGGING CONFIGURATION
+logging:
+  level:
+    com.agileforge: ${LOG_LEVEL_AGILEFORGE:INFO}  # ?? Default to INFO for production
+    org.springframework.security: ${LOG_LEVEL_SECURITY:WARN}
+    org.springframework.mail: ${LOG_LEVEL_MAIL:WARN}
+    javax.mail: ${LOG_LEVEL_MAIL:WARN}
+    com.sun.mail: ${LOG_LEVEL_MAIL:WARN}
+    org.hibernate.SQL: ${LOG_LEVEL_HIBERNATE_SQL:WARN}
+    org.hibernate.type.descriptor.sql.BasicBinder: ${LOG_LEVEL_HIBERNATE_BINDER:WARN}

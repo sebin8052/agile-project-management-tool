@@ -1,0 +1,62 @@
+# ================================================
+# SECURITY: NEVER COMMIT THESE FILES TO GIT
+# ================================================
+
+# ?? ENVIRONMENT FILES - Contains sensitive data
+.env
+.env.properties
+.env.local
+.env.*.local
+
+# ?? PROFILE-SPECIFIC CONFIGURATIONS - Contains secrets
+application-local.yml
+application-dev.yml
+application-staging.yml
+application-prod.yml
+application-test.yml
+
+# ?? Build files
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ?? IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ?? OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ?? Logs
+logs/
+*.log
+*.log.*
+
+# ?? Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# ?? Database files (if using local H2)
+*.db
+*.mv.db
+*.trace.db
+
+# ?? Security certificates
+*.p12
+*.jks
+*.keystore
